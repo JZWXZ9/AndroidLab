@@ -7,7 +7,7 @@ public final class Main {
 
     public static final int WINDOW_WIDTH = 512;
     public static final int WINDOW_HEIGHT = 768;
-    public static final int TICK_DURATION_MS = 40;
+    public static final int TICK_DURATION_MS = 16;
 
     private Main() {}
 }
