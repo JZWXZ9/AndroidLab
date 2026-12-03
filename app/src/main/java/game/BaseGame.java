@@ -38,7 +38,7 @@ import java.util.List;
  * 3. Runnable：作为独立绘图线程的入口，在 run() 里循环执行“更新状态 → 绘制一帧 → 休眠”。
  */
 public abstract class BaseGame extends SurfaceView
-        implements SurfaceHolder.Callback, Runnable, View.OnTouchListener {
+        implements SurfaceHolder.Callback, Runnable{
 
     private HeroAircraft heroAircraft;
     protected Bitmap backGroundImage;
