@@ -4,19 +4,27 @@ import android.content.Context;
 import android.media.MediaPlayer;
 import android.util.Log;
 
+import edu.hitsz.aircraftwar.android.R;
+
 public class MyMediaPlayer{
     private MediaPlayer player;
     private final Context context;
+
+    private boolean bossFlag = false;
 
     public MyMediaPlayer(Context context){
         this.context = context.getApplicationContext();
     }
 
-    public void playFromRaw(int resId, boolean loop){
+    public void playFromRaw(boolean loop){
         release();
-        player = MediaPlayer.create(context, resId);
+        if(!bossFlag){
+            player = MediaPlayer.create(context, R.raw.bgm);
+        }
+        else{
+            player = MediaPlayer.create(context, R.raw.bgm_boss);
+        }
         if(player == null){
-            Log.e("Music", "create failed, resId=" + resId);
             return;
         }
         player.setLooping(loop);
@@ -45,5 +53,15 @@ public class MyMediaPlayer{
             player.release();
             player = null;
         }
+    }
+
+    public void setBossFlag(){
+        bossFlag = true;
+        playFromRaw(true);
+    }
+
+    public void resetBossFlag(){
+        bossFlag = false;
+        playFromRaw(true);
     }
 }

@@ -103,7 +103,7 @@ public abstract class BaseGame extends SurfaceView
         // 允许当前视图获取焦点，正常接收屏幕触摸事件。
         setFocusable(true);
         music = new MyMediaPlayer(context);
-        music.playFromRaw(R.raw.bgm,true);
+        music.playFromRaw(true);
 
     }
 
