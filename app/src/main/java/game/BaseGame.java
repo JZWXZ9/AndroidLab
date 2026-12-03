@@ -276,7 +276,7 @@ public abstract class BaseGame extends SurfaceView
         if (heroAircraft.getHp() <= 0) {
             gameOver = true;
             music.release();
-            pool.play(R.raw.game_over,1.0f);
+            pool.play(R.raw.game_over);
             pool.release();
             // 通过 Handler 通知 GameActivity 主线程弹出结算框并返回主菜单。
             if (gameHandler != null) {
@@ -319,7 +319,7 @@ public abstract class BaseGame extends SurfaceView
                 heroAircraft.decreaseHp(bullet.getPower());
                 heroAircraft.setInvincible(true);
                 heroAircraft.setExpectedInvincibleTime(40);
-                pool.play(R.raw.bullet_hit,0.8f);
+                pool.play(R.raw.bullet_hit);
             }
         }
 
@@ -334,7 +334,7 @@ public abstract class BaseGame extends SurfaceView
                 }
                 bullet.vanish();
                 enemy.decreaseHp(bullet.getPower());
-                pool.play(R.raw.bullet_hit,0.4f);
+                pool.play(R.raw.bullet_hit);
                 if (enemy.notValid()) {
                     score += enemy.getScore();
                     props.addAll(enemy.getPropsIfVanish());
@@ -372,14 +372,14 @@ public abstract class BaseGame extends SurfaceView
             prop.functionOnHero();
             prop.vanish();
             if (prop instanceof BombProps) {
-                pool.play(R.raw.bomb_explosion,1.0f);
+                pool.play(R.raw.bomb_explosion);
                 for (AbstractEnemyAircraft enemy : alive) {
                     if (enemy.notValid()) {
                         score += enemy.getScore();
                     }
                 }
             }else{
-                pool.play(R.raw.get_supply,0.8f);
+                pool.play(R.raw.get_supply);
             }
         }
     }

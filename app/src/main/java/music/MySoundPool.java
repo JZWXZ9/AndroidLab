@@ -9,6 +9,7 @@ import java.util.Map;
 
 public class MySoundPool {
     private SoundPool pool;
+    private float volume = 0.5f;
     private final Map<Integer, Integer> soundIds = new HashMap<>();
 
     public MySoundPool(){
@@ -30,7 +31,7 @@ public class MySoundPool {
         }
     }
 
-    public void play(int resId, float volume){
+    public void play(int resId){
         Integer soundId = soundIds.get(resId);
         if(soundId == null){
             return;
@@ -43,5 +44,12 @@ public class MySoundPool {
             pool.release();
             pool = null;
         }
+    }
+
+    public void silentVolume(){
+        volume = 0.0f;
+    }
+    public void setVolume(){
+        volume = 0.5f;
     }
 }
