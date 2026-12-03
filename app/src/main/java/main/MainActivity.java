@@ -1,20 +1,21 @@
 package main;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.Toast;
 
 import edu.hitsz.aircraftwar.android.R;
 
 /**
- * 难度选择主菜单页面（对应 Lab 3 实验内容 1：页面布局 + 点击事件监听）。
- * 采用课件 2.1.2 的“Activity 实现 View.OnClickListener”方式统一响应 4 个难度按钮。
+ * 难度选择主菜单页面（对应 Lab 3 实验内容 1、2：页面布局 + 点击监听 + Intent 页面跳转）。
+ * 采用课件 2.1.2 的“Activity 实现 View.OnClickListener”方式统一响应 4 个难度按钮，
+ * 通过显式 Intent 将选择的难度传递给 GameActivity 启动对应游戏场景。
  */
 public class MainActivity extends Activity implements View.OnClickListener {
 
-    // Intent 传参用的键名常量（在 Task 2 跳转 GameActivity 时使用）
+    // Intent 传参用的键名常量，MainActivity 写入、GameActivity 读取，防止拼写不一致
     public static final String EXTRA_DIFFICULTY = "difficulty";
 
     /**
@@ -40,7 +41,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     }
 
     /**
-     * View.OnClickListener 回调：根据点击的按钮 ID 识别用户选择的难度。
+     * View.OnClickListener 回调：根据点击的按钮 ID 确定难度，通过显式 Intent 跳转到 GameActivity。
      */
     @Override
     public void onClick(View v) {
@@ -56,6 +57,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
             difficulty = "EASY";
         }
 
-        Toast.makeText(this, "已选择难度：" + difficulty, Toast.LENGTH_SHORT).show();
+        // 显式 Intent：指明目标页面 GameActivity，并用 putExtra() 传递难度参数
+        Intent intent = new Intent(this, GameActivity.class);
+        intent.putExtra(EXTRA_DIFFICULTY, difficulty);
+        startActivity(intent);
     }
 }

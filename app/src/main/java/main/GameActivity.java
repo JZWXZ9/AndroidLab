@@ -1,0 +1,90 @@
+package main;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+
+import game.BaseGame;
+import game.EasyGame;
+import game.HardGame;
+import game.NormalGame;
+import game.PeacefulGame;
+
+/**
+ * 游戏主界面 Activity（运行在 Android UI 主线程）。
+ * 职责：
+ * 1. 从 Intent 读取主菜单传入的难度参数，实例化对应的 BaseGame 子类并全屏显示；
+ * 2. 提供主线程 Handler 接收 BaseGame 子线程发来的游戏结束消息，弹出得分框并返回主菜单。
+ */
+public class GameActivity extends Activity {
+
+    private String difficulty;
+    private boolean isGameOver = false;
+
+    /**
+     * 主线程 Handler（对照 Lab 3 课件知识点 3）：
+     * BaseGame 跑在独立子线程里，不能直接弹 AlertDialog 或调 finish()，
+     * 由子线程调用 mHandler.sendMessage() 把结束消息投递回主线程，在这里更新 UI。
+     */
+    private final Handler mHandler = new Handler(Looper.getMainLooper()) {
+        @Override
+        public void handleMessage(Message msg) {
+            if (msg.what == BaseGame.MSG_GAME_OVER && !isGameOver) {
+                isGameOver = true;
+                int finalScore = msg.arg1;
+                showGameOverDialog(finalScore);
+            }
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // 1. 取出 MainActivity 通过 Intent 传过来的难度参数
+        difficulty = getIntent().getStringExtra(MainActivity.EXTRA_DIFFICULTY);
+        if (difficulty == null) {
+            difficulty = "EASY";
+        }
+
+        // 2. 按选择的难度实例化对应的游戏场景（常量放前面 equals 避免空指针）
+        BaseGame game;
+        if ("PEACEFUL".equals(difficulty)) {
+            game = new PeacefulGame(this);
+        } else if ("NORMAL".equals(difficulty)) {
+            game = new NormalGame(this);
+        } else if ("HARD".equals(difficulty)) {
+            game = new HardGame(this);
+        } else {
+            game = new EasyGame(this);
+        }
+
+        // 3. 把主线程 Handler 交给游戏视图，再将其设为整个页面的内容
+        game.setGameHandler(mHandler);
+        setContentView(game);
+    }
+
+    /**
+     * 在主线程弹出本局结算对话框，点击按钮调用 finish() 关闭当前页返回主菜单。
+     */
+    private void showGameOverDialog(int finalScore) {
+        if (isFinishing()) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("游戏结束")
+                .setMessage("当前难度：" + difficulty + "\n本局得分：" + finalScore)
+                .setCancelable(false)
+                .setPositiveButton("返回主菜单", (dialog, which) -> finish())
+                .show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mHandler.removeCallbacksAndMessages(null);
+    }
+}
