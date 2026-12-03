@@ -72,6 +72,8 @@ public abstract class BaseGame extends SurfaceView
     private final List<AbstractProps> props = new ArrayList<>();
     private NormalSpawn normalSpawn;
 
+    private final MyMediaPlayer music;
+
     // 刷怪、射击、Boss 和滚动背景的计数器。
     private int spawnCounter;
     private int shootCounter;
@@ -100,9 +102,13 @@ public abstract class BaseGame extends SurfaceView
         surfaceHolder.addCallback(this);
         // 允许当前视图获取焦点，正常接收屏幕触摸事件。
         setFocusable(true);
-        MyMediaPlayer music = new MyMediaPlayer(context);
+        music = new MyMediaPlayer(context);
         music.playFromRaw(R.raw.bgm,true);
 
+    }
+
+    public void releaseMusic(){
+        music.release();
     }
 
     /** 绑定 GameActivity 的主线程 Handler，用于游戏结束时通知主线程弹结算框。 */
@@ -144,6 +150,7 @@ public abstract class BaseGame extends SurfaceView
     @Override
     public void surfaceDestroyed(SurfaceHolder holder) {
         running = false;
+        music.pause();
     }
 
     /**
