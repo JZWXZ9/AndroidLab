@@ -7,6 +7,8 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.os.Handler;
+import android.os.Message;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
@@ -40,6 +42,9 @@ import java.util.List;
 public abstract class BaseGame extends SurfaceView
         implements SurfaceHolder.Callback, Runnable{
 
+    // 发给 GameActivity 主线程 Handler 的消息编号：游戏结束
+    public static final int MSG_GAME_OVER = 1;
+
     private HeroAircraft heroAircraft;
     protected Bitmap backGroundImage;
 
@@ -53,6 +58,9 @@ public abstract class BaseGame extends SurfaceView
     // 标记本局是否已经做过首次图片加载与状态初始化，切后台再回来重建 Surface 时不重置分数。
     private boolean initialized = false;
     private boolean gameOver = false;
+
+    // Lab 3 新增：主线程通信 Handler，用于游戏结束时通知 GameActivity 弹出结算框。
+    private Handler gameHandler;
 
     // 本局中的各类飞行对象列表。
     private final List<AbstractEnemyAircraft> enemyAircrafts = new ArrayList<>();
@@ -90,6 +98,11 @@ public abstract class BaseGame extends SurfaceView
         surfaceHolder.addCallback(this);
         // 允许当前视图获取焦点，正常接收屏幕触摸事件。
         setFocusable(true);
+    }
+
+    /** 绑定 GameActivity 的主线程 Handler，用于游戏结束时通知主线程弹结算框。 */
+    public void setGameHandler(Handler gameHandler) {
+        this.gameHandler = gameHandler;
     }
 
     /**
@@ -243,6 +256,13 @@ public abstract class BaseGame extends SurfaceView
         backgroundOffset = (backgroundOffset + 2) % Main.WINDOW_HEIGHT;
         if (heroAircraft.getHp() <= 0) {
             gameOver = true;
+            // 通过 Handler 通知 GameActivity 主线程弹出结算框并返回主菜单。
+            if (gameHandler != null) {
+                Message msg = Message.obtain();
+                msg.what = MSG_GAME_OVER;
+                msg.arg1 = score;
+                gameHandler.sendMessage(msg);
+            }
         }
     }
 
