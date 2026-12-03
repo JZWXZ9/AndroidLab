@@ -27,6 +27,7 @@ import enemySpawnStrategy.BossSpawn;
 import enemySpawnStrategy.NormalSpawn;
 import enums.DifficultyEnums;
 import music.MyMediaPlayer;
+import music.MySoundPool;
 import props.AbstractProps;
 import props.BombProps;
 
@@ -63,6 +64,8 @@ public abstract class BaseGame extends SurfaceView
 
     // Lab 3 新增：主线程通信 Handler，用于游戏结束时通知 GameActivity 弹出结算框。
     private Handler gameHandler;
+
+    private final MySoundPool pool;
 
     // 本局中的各类飞行对象列表。
     private final List<AbstractEnemyAircraft> enemyAircrafts = new ArrayList<>();
@@ -104,12 +107,11 @@ public abstract class BaseGame extends SurfaceView
         setFocusable(true);
         music = new MyMediaPlayer(context);
         music.playFromRaw(true);
+        pool = new MySoundPool();
+        pool.load(context,R.raw.bullet_hit,R.raw.bomb_explosion,R.raw.get_supply,R.raw.game_over);
 
     }
 
-    public void releaseMusic(){
-        music.release();
-    }
 
     /** 绑定 GameActivity 的主线程 Handler，用于游戏结束时通知主线程弹结算框。 */
     public void setGameHandler(Handler gameHandler) {
@@ -273,6 +275,9 @@ public abstract class BaseGame extends SurfaceView
         backgroundOffset = (backgroundOffset + 2) % Main.WINDOW_HEIGHT;
         if (heroAircraft.getHp() <= 0) {
             gameOver = true;
+            music.release();
+            pool.play(R.raw.game_over,1.0f);
+            pool.release();
             // 通过 Handler 通知 GameActivity 主线程弹出结算框并返回主菜单。
             if (gameHandler != null) {
                 Message msg = Message.obtain();
@@ -314,6 +319,7 @@ public abstract class BaseGame extends SurfaceView
                 heroAircraft.decreaseHp(bullet.getPower());
                 heroAircraft.setInvincible(true);
                 heroAircraft.setExpectedInvincibleTime(40);
+                pool.play(R.raw.bullet_hit,0.8f);
             }
         }
 
@@ -328,6 +334,7 @@ public abstract class BaseGame extends SurfaceView
                 }
                 bullet.vanish();
                 enemy.decreaseHp(bullet.getPower());
+                pool.play(R.raw.bullet_hit,0.4f);
                 if (enemy.notValid()) {
                     score += enemy.getScore();
                     props.addAll(enemy.getPropsIfVanish());
@@ -365,11 +372,14 @@ public abstract class BaseGame extends SurfaceView
             prop.functionOnHero();
             prop.vanish();
             if (prop instanceof BombProps) {
+                pool.play(R.raw.bomb_explosion,1.0f);
                 for (AbstractEnemyAircraft enemy : alive) {
                     if (enemy.notValid()) {
                         score += enemy.getScore();
                     }
                 }
+            }else{
+                pool.play(R.raw.get_supply,0.8f);
             }
         }
     }

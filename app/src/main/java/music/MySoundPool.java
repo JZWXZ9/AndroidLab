@@ -37,4 +37,11 @@ public class MySoundPool {
         }
         pool.play(soundId,volume,volume,1,0,1.0f);
     }
+
+    public void release() {
+        if (pool != null) {
+            pool.release();
+            pool = null;
+        }
+    }
 }
