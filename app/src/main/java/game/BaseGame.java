@@ -22,9 +22,11 @@ import application.ImageManager;
 import application.Main;
 import basic.AbstractFlyingObject;
 import bullet.BaseBullet;
+import edu.hitsz.aircraftwar.android.R;
 import enemySpawnStrategy.BossSpawn;
 import enemySpawnStrategy.NormalSpawn;
 import enums.DifficultyEnums;
+import music.MyMediaPlayer;
 import props.AbstractProps;
 import props.BombProps;
 
@@ -98,6 +100,9 @@ public abstract class BaseGame extends SurfaceView
         surfaceHolder.addCallback(this);
         // 允许当前视图获取焦点，正常接收屏幕触摸事件。
         setFocusable(true);
+        MyMediaPlayer music = new MyMediaPlayer(context);
+        music.playFromRaw(R.raw.bgm,true);
+
     }
 
     /** 绑定 GameActivity 的主线程 Handler，用于游戏结束时通知主线程弹结算框。 */
