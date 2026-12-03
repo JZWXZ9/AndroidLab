@@ -10,6 +10,8 @@ import android.graphics.Typeface;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
+import android.view.View;
+
 import aircraft.AbstractEnemyAircraft;
 import aircraft.AbstractTrackingEnemyAircraft;
 import aircraft.BossEnemy;
@@ -36,7 +38,7 @@ import java.util.List;
  * 3. Runnable：作为独立绘图线程的入口，在 run() 里循环执行“更新状态 → 绘制一帧 → 休眠”。
  */
 public abstract class BaseGame extends SurfaceView
-        implements SurfaceHolder.Callback, Runnable {
+        implements SurfaceHolder.Callback, Runnable, View.OnTouchListener {
 
     private HeroAircraft heroAircraft;
     protected Bitmap backGroundImage;
@@ -171,7 +173,7 @@ public abstract class BaseGame extends SurfaceView
      */
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        int action = event.getAction();
+        int action = event.getActionMasked();
         if ((action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_MOVE)
                 && heroAircraft != null && !gameOver) {
             float s = scale(getWidth(), getHeight());
