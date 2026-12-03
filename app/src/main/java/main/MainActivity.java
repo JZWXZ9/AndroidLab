@@ -2,24 +2,60 @@ package main;
 
 import android.app.Activity;
 import android.os.Bundle;
-import game.BaseGame;
-import game.EasyGame;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+
+import edu.hitsz.aircraftwar.android.R;
 
 /**
- * Android 启动入口页面（Activity 相当于一个屏幕界面）。
- * 在 Lab 2 中直接创建简单模式的游戏视图，并设置为当前页面的显示内容。
+ * 难度选择主菜单页面（对应 Lab 3 实验内容 1：页面布局 + 点击事件监听）。
+ * 采用课件 2.1.2 的“Activity 实现 View.OnClickListener”方式统一响应 4 个难度按钮。
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements View.OnClickListener {
+
+    // Intent 传参用的键名常量（在 Task 2 跳转 GameActivity 时使用）
+    public static final String EXTRA_DIFFICULTY = "difficulty";
 
     /**
-     * Activity 首次创建时由系统调用：创建 EasyGame 视图并全屏挂载到界面上。
+     * Activity 创建时由系统调用：加载主菜单 XML 布局，并给 4 个难度按钮注册点击监听。
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Activity 本身就是 Context，把当前页面环境传给游戏视图用来读取资源和字体。
-        BaseGame game = new EasyGame(this);
-        // setContentView() 把游戏视图显示为整个 Activity 的内容。
-        setContentView(game);
+        // setContentView() 把 res/layout/activity_main.xml 渲染为当前屏幕界面
+        setContentView(R.layout.activity_main);
+
+        // findViewById() 按 XML 中声明的 android:id 找到对应按钮控件
+        Button btnPeaceful = findViewById(R.id.btn_peaceful);
+        Button btnEasy = findViewById(R.id.btn_easy);
+        Button btnNormal = findViewById(R.id.btn_normal);
+        Button btnHard = findViewById(R.id.btn_hard);
+
+        // 注册点击监听器（由当前 Activity 的 onClick 方法统一分发）
+        btnPeaceful.setOnClickListener(this);
+        btnEasy.setOnClickListener(this);
+        btnNormal.setOnClickListener(this);
+        btnHard.setOnClickListener(this);
+    }
+
+    /**
+     * View.OnClickListener 回调：根据点击的按钮 ID 识别用户选择的难度。
+     */
+    @Override
+    public void onClick(View v) {
+        String difficulty;
+        int id = v.getId();
+        if (id == R.id.btn_peaceful) {
+            difficulty = "PEACEFUL";
+        } else if (id == R.id.btn_normal) {
+            difficulty = "NORMAL";
+        } else if (id == R.id.btn_hard) {
+            difficulty = "HARD";
+        } else {
+            difficulty = "EASY";
+        }
+
+        Toast.makeText(this, "已选择难度：" + difficulty, Toast.LENGTH_SHORT).show();
     }
 }

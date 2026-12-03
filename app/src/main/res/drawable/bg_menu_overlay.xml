@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深空暗色渐变遮罩，叠在星空背景图上让前景卡片和文字更有层次感 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="#CC040915"
+        android:centerColor="#D80B162C"
+        android:endColor="#F2030712" />
+</shape>
