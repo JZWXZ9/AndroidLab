@@ -258,11 +258,16 @@ public abstract class BaseGame extends SurfaceView
         crashCheckAction(enemies);
 
         // 5. 统一清理已标记无效的对象，避免在遍历过程中直接删除元素报错。
+        boolean hadBoss = !bosses.isEmpty();
         enemyAircrafts.removeIf(AbstractFlyingObject::notValid);
         bosses.removeIf(AbstractFlyingObject::notValid);
         heroBullets.removeIf(AbstractFlyingObject::notValid);
         enemyBullets.removeIf(AbstractFlyingObject::notValid);
         props.removeIf(AbstractFlyingObject::notValid);
+
+        if (hadBoss && bosses.isEmpty()) {
+            music.resetBossFlag();
+        }
 
         // 6. 推进背景向下滚动偏移，并判断英雄机是否血量归零。
         backgroundOffset = (backgroundOffset + 2) % Main.WINDOW_HEIGHT;
@@ -290,6 +295,7 @@ public abstract class BaseGame extends SurfaceView
             if (enemy instanceof BossEnemy) {
                 bosses.add(enemy);
                 bossCount++;
+                music.setBossFlag();
             } else if (enemy != null) {
                 enemyAircrafts.add(enemy);
             }
