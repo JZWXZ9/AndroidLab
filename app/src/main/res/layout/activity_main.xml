@@ -191,11 +191,25 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- 排行榜入口按钮 -->
+            <Button
+                android:id="@+id/btn_rank"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/btn_rank_bg"
+                android:stateListAnimator="@null"
+                android:text="荣耀排行榜  ·  LEADERBOARD"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:text="Android Lab 3 · 难度选择与页面跳转"
+                android:layout_marginTop="20dp"
+                android:text="Android Lab 3 &amp; Lab 4 · 难度选择与排行榜展示"
                 android:textColor="#64748B"
                 android:textSize="11sp" />
         </LinearLayout>

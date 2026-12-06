@@ -32,21 +32,30 @@ public class MainActivity extends Activity implements View.OnClickListener {
         Button btnEasy = findViewById(R.id.btn_easy);
         Button btnNormal = findViewById(R.id.btn_normal);
         Button btnHard = findViewById(R.id.btn_hard);
+        Button btnRank = findViewById(R.id.btn_rank);
 
         // 注册点击监听器（由当前 Activity 的 onClick 方法统一分发）
         btnPeaceful.setOnClickListener(this);
         btnEasy.setOnClickListener(this);
         btnNormal.setOnClickListener(this);
         btnHard.setOnClickListener(this);
+        btnRank.setOnClickListener(this);
     }
 
     /**
-     * View.OnClickListener 回调：根据点击的按钮 ID 确定难度，通过显式 Intent 跳转到 GameActivity。
+     * View.OnClickListener 回调：根据点击的按钮 ID 跳转游戏页或排行榜页。
      */
     @Override
     public void onClick(View v) {
-        String difficulty;
         int id = v.getId();
+        if (id == R.id.btn_rank) {
+            Intent rankIntent = new Intent(this, RankActivity.class);
+            rankIntent.putExtra(RankActivity.EXTRA_DIFFICULTY, "EASY");
+            startActivity(rankIntent);
+            return;
+        }
+
+        String difficulty;
         if (id == R.id.btn_peaceful) {
             difficulty = "PEACEFUL";
         } else if (id == R.id.btn_normal) {

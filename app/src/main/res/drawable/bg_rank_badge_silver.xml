@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 第二名银色圆形名次徽章 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient android:angle="315" android:startColor="#64748B" android:endColor="#CBD5E1" />
+    <stroke android:width="1dp" android:color="#F1F5F9" />
+</shape>
