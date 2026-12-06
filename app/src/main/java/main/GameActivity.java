@@ -2,6 +2,7 @@ package main;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -68,7 +69,7 @@ public class GameActivity extends Activity {
     }
 
     /**
-     * 在主线程弹出本局结算对话框，点击按钮调用 finish() 关闭当前页返回主菜单。
+     * 在主线程弹出本局结算对话框：支持带分跳转排行榜入榜，或直接返回主菜单。
      */
     private void showGameOverDialog(int finalScore) {
         if (isFinishing()) {
@@ -78,7 +79,14 @@ public class GameActivity extends Activity {
                 .setTitle("游戏结束")
                 .setMessage("当前难度：" + difficulty + "\n本局得分：" + finalScore)
                 .setCancelable(false)
-                .setPositiveButton("返回主菜单", (dialog, which) -> finish())
+                .setPositiveButton("保存并查看排行榜", (dialog, which) -> {
+                    Intent intent = new Intent(this, RankActivity.class);
+                    intent.putExtra(RankActivity.EXTRA_DIFFICULTY, difficulty);
+                    intent.putExtra(RankActivity.EXTRA_SCORE, finalScore);
+                    startActivity(intent);
+                    finish();
+                })
+                .setNegativeButton("返回主菜单", (dialog, which) -> finish())
                 .show();
     }
 
