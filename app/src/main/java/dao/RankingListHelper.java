@@ -20,7 +20,7 @@ public class RankingListHelper extends SQLiteOpenHelper {
                 "_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "name TEXT NOT NULL, " +
                 "score INTEGER NOT NULL, " +
-                "time INTEGER NOT NULL)");
+                "time TEXT NOT NULL)");
     }
 
     // 版本号变大时调用，用来升级表结构
