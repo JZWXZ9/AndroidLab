@@ -87,6 +87,7 @@ public abstract class BaseGame extends SurfaceView
     protected int enemyMaxNumber;
     protected int bossSpawnScore;
     protected int score;
+    protected int remoteScore;
     protected int difficultyFactor = 1;
     protected double enemySpawnCycle;
     protected double heroShootCycle;

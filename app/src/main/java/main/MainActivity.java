@@ -40,9 +40,6 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private static  final String TAG = "MainActivity";
     private boolean musicEnabled = true;
 
-    private String ipAdress = "8.8.8.8";
-
-    private int port = 8888;
 
     /**
      * Activity 创建时由系统调用：加载主菜单 XML 布局，并给难度按钮、排行榜按钮和喇叭开关注册监听。
@@ -112,37 +109,5 @@ public class MainActivity extends Activity implements View.OnClickListener {
         intent.putExtra(EXTRA_DIFFICULTY, difficulty);
         intent.putExtra(EXTRA_MUSIC, musicEnabled);
         startActivity(intent);
-    }
-
-    protected class NetConn extends Thread{
-        @Override
-        public void run(){
-            try{
-                socket = new Socket();
-                socket.connect(new InetSocketAddress(ipAdress,port),5000);
-                in = new BufferedReader(new InputStreamReader(socket.getInputStream(),"utf-8"));
-                writer = new PrintWriter(new BufferedWriter(
-                        new OutputStreamWriter(socket.getOutputStream(),"utf-8")),true);
-                //接收服务器发送的数据
-                String fromserver = null;
-                try{
-                    while((fromserver = in.readLine())!=null)
-                    {
-                        String msg = fromserver;
-                        runOnUiThread(() -> {txt.setText(msg);});
-                    }
-                    Log.i(TAG, "检测到服务器关闭连接，客户端开始关闭");
-                    // 客户端关闭Socket
-                    socket.close();
-                    runOnUiThread(() -> { txt.setText("connection closed");});
-                }catch (IOException ex){
-                    ex.printStackTrace();
-                }
-            }catch(UnknownHostException ex){
-                ex.printStackTrace();
-            }catch(IOException ex){
-                ex.printStackTrace();
-            }
-        }
     }
 }
