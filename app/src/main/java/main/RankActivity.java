@@ -62,7 +62,7 @@ public class RankActivity extends Activity {
         lvRank.setEmptyView(tvEmpty);
 
         // 3. 初始化 DAO 与自定义适配器，并加载对应难度的排行榜数据
-        recordDao = new RankingListManager(this);
+        recordDao = new RankingListManager(this, currentDifficulty);
         adapter = new RankAdapter(this, recordDao.getAllRecords());
         lvRank.setAdapter(adapter);
         updateTabStyles();
@@ -94,7 +94,7 @@ public class RankActivity extends Activity {
         }
         currentDifficulty = difficulty;
         // 任务 4 切换为 SQLite 时，只需把这里和 onCreate() 中的 FileRecordDaoImpl 替换为 SQLite 实现
-        recordDao = new FileRecordDaoImpl(this, currentDifficulty);
+        recordDao = new RankingListManager(this, currentDifficulty);
         adapter.updateData(recordDao.getAllRecords());
         updateTabStyles();
     }
