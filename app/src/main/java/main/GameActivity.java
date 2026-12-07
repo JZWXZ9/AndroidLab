@@ -77,9 +77,7 @@ public class GameActivity extends Activity {
 
         ScoreSyncClient.get().setListener(new ScoreSyncClient.Listener() {
             @Override
-            public void onRemoteScore(int score) {
-                // 画面上已经由 render() 直接读 volatile，这里通常不需要做事
-            }
+            public void onRemoteScore(int score) {}
 
             @Override
             public void onDisconnected(String reason) {
@@ -92,7 +90,7 @@ public class GameActivity extends Activity {
         });
 
         ScoreSyncClient.get().connect(SERVER_HOST, SERVER_PORT);
-        ScoreSyncClient.get().publishScore(0);   // 进场先报 0，对方立刻能看到你在玩
+        ScoreSyncClient.get().publishScore(0);
     }
 
     /**

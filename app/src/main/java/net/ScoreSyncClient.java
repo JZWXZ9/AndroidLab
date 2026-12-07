@@ -28,9 +28,9 @@ public final class ScoreSyncClient {
     }
 
     public interface Listener {
-        /** 收到对方分数。注意回调在网络线程，更新 UI 请自行 runOnUiThread。 */
         void onRemoteScore(int score);
 
+        /** 收到对方分数。注意回调在网络线程，更新 UI 请自行 runOnUiThread。 */
         void onDisconnected(String reason);
     }
 
