@@ -16,7 +16,7 @@ public class RankingListHelper extends SQLiteOpenHelper {
     // 只在库第一次创建时调用一次
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE score (" +
+        db.execSQL("CREATE TABLE rank (" +
                 "_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "name TEXT NOT NULL, " +
                 "score INTEGER NOT NULL, " +
@@ -27,7 +27,7 @@ public class RankingListHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
         // 直接丢弃原有数据
-        db.execSQL("DROP TABLE IF EXISTS score");
+        db.execSQL("DROP TABLE IF EXISTS rank");
         onCreate(db);
     }
 }

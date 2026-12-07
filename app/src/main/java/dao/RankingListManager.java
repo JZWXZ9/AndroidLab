@@ -19,8 +19,6 @@ public class RankingListManager implements RecordDao{
 
     @Override
     public List<Record> getAllRecords() {
-
-
         return Collections.emptyList();
     }
 
