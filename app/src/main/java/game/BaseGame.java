@@ -14,6 +14,8 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
 
+import net.ScoreSyncClient;
+
 import aircraft.AbstractEnemyAircraft;
 import aircraft.AbstractTrackingEnemyAircraft;
 import aircraft.BossEnemy;
@@ -318,6 +320,15 @@ public abstract class BaseGame extends SurfaceView
         }
     }
 
+    private void addScore(int delta) {
+        score += delta;
+        ScoreSyncClient.get().publishScore(score);
+    }
+
+    public int getScore() {
+        return score;
+    }
+
     /**
      * 执行本帧的四轮碰撞判定：敌弹打英雄、英雄弹打敌机、敌机撞英雄、英雄拾取道具。
      */
@@ -347,7 +358,7 @@ public abstract class BaseGame extends SurfaceView
                 enemy.decreaseHp(bullet.getPower());
                 pool.play(R.raw.bullet_hit);
                 if (enemy.notValid()) {
-                    score += enemy.getScore();
+                    addScore(enemy.getScore());
                     props.addAll(enemy.getPropsIfVanish());
                 }
                 break;
@@ -386,7 +397,7 @@ public abstract class BaseGame extends SurfaceView
                 pool.play(R.raw.bomb_explosion);
                 for (AbstractEnemyAircraft enemy : alive) {
                     if (enemy.notValid()) {
-                        score += enemy.getScore();
+                        addScore(enemy.getScore());
                     }
                 }
             }else{
@@ -439,6 +450,13 @@ public abstract class BaseGame extends SurfaceView
         drawObjects(canvas, props);
         if (!heroAircraft.notValid()) {
             drawObject(canvas, heroAircraft);
+        }
+
+        int rival = ScoreSyncClient.get().getRemoteScore();
+        if (rival >= 0) {
+            paint.setColor(0xFF7DD3FC);
+            paint.setTextSize(20);
+            canvas.drawText("RIVAL: " + rival, 10, 84, paint);
         }
 
         // 绘制左上角分数与生命值（drawText 的 y 是文字底部基线位置）。
