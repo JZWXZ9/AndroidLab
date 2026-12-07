@@ -10,6 +10,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import dao.FileRecordDaoImpl;
+import dao.RankingListManager;
 import dao.Record;
 import dao.RecordDao;
 import edu.hitsz.aircraftwar.android.R;
@@ -61,7 +62,7 @@ public class RankActivity extends Activity {
         lvRank.setEmptyView(tvEmpty);
 
         // 3. 初始化 DAO 与自定义适配器，并加载对应难度的排行榜数据
-        recordDao = new FileRecordDaoImpl(this, currentDifficulty);
+        recordDao = new RankingListManager(this);
         adapter = new RankAdapter(this, recordDao.getAllRecords());
         lvRank.setAdapter(adapter);
         updateTabStyles();

@@ -10,12 +10,16 @@ import java.util.Collections;
 import java.util.List;
 
 public class RankingListManager implements RecordDao{
-    RankingListHelper helper;
-    SQLiteDatabase db;
+    private RankingListHelper helper;
+    private SQLiteDatabase db;
 
-    RankingListManager(Context context){
-        helper = new RankingListHelper(context);
-        db = helper.getWritableDatabase();
+    private String difficulty;
+
+    public RankingListManager(Context context, String difficulty){
+        this.helper = new RankingListHelper(context, difficulty);
+        this.db = helper.getWritableDatabase();
+        this.difficulty = difficulty;
+
     }
 
 
@@ -23,7 +27,7 @@ public class RankingListManager implements RecordDao{
     public List<Record> getAllRecords() {
         List<Record> rankingList = new ArrayList<>();
         Cursor c = db.query(
-                "rank",
+                this.difficulty,
                 null,
                 null,
                 null,
@@ -56,12 +60,12 @@ public class RankingListManager implements RecordDao{
         cv.put("name",  record.getPlayerName());
         cv.put("score", record.getScore());
         cv.put("time",  record.getRecordTime());
-        long rowId = db.insert("score", null, cv);
+        long rowId = db.insert(this.difficulty, null, cv);
     }
 
     @Override
     public void deleteRecord(int index) {
-        db.delete("score", "_id = ?", new String[]{String.valueOf(index)});
+        db.delete(this.difficulty, "_id = ?", new String[]{String.valueOf(index)});
     }
 
     @Override

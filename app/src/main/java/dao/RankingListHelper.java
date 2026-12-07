@@ -9,14 +9,17 @@ public class RankingListHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "game.db";
     private static final int DB_VERSION = 1;
 
-    public RankingListHelper(Context context) {
+    private String difficulty;
+
+    public RankingListHelper(Context context, String difficulty) {
         super(context, DB_NAME, null, DB_VERSION);
+        this.difficulty = difficulty;
     }
 
     // 只在库第一次创建时调用一次
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE rank (" +
+        db.execSQL("CREATE TABLE " + this.difficulty + "(" +
                 "_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "name TEXT NOT NULL, " +
                 "score INTEGER NOT NULL, " +
@@ -27,7 +30,7 @@ public class RankingListHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
         // 直接丢弃原有数据
-        db.execSQL("DROP TABLE IF EXISTS rank");
+        db.execSQL("DROP TABLE IF EXISTS " + this.difficulty);
         onCreate(db);
     }
 }
