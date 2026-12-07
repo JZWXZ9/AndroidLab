@@ -7,6 +7,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
+import android.widget.Toast;
+
+import net.ScoreSyncClient;
 
 import game.BaseGame;
 import game.EasyGame;
@@ -24,6 +27,9 @@ public class GameActivity extends Activity {
 
     private String difficulty;
     private boolean isGameOver = false;
+
+    private static final String SERVER_HOST = "10.0.2.2";
+    private static final int SERVER_PORT = 8888;
 
     /**
      * 主线程 Handler（对照 Lab 3 课件知识点 3）：
@@ -68,6 +74,25 @@ public class GameActivity extends Activity {
         // 在游戏线程启动前应用音效设置，静音入场时不会短暂播放背景音乐。
         game.setMusicEnabled(getIntent().getBooleanExtra(MainActivity.EXTRA_MUSIC, true));
         setContentView(game);
+
+        ScoreSyncClient.get().setListener(new ScoreSyncClient.Listener() {
+            @Override
+            public void onRemoteScore(int score) {
+                // 画面上已经由 render() 直接读 volatile，这里通常不需要做事
+            }
+
+            @Override
+            public void onDisconnected(String reason) {
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(GameActivity.this, "对手连接断开：" + reason, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        });
+
+        ScoreSyncClient.get().connect(SERVER_HOST, SERVER_PORT);
+        ScoreSyncClient.get().publishScore(0);   // 进场先报 0，对方立刻能看到你在玩
     }
 
     /**
@@ -96,5 +121,7 @@ public class GameActivity extends Activity {
     protected void onDestroy() {
         super.onDestroy();
         mHandler.removeCallbacksAndMessages(null);
+        ScoreSyncClient.get().setListener(null);
+        ScoreSyncClient.get().disconnect();
     }
 }
