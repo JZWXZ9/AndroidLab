@@ -65,6 +65,8 @@ public class GameActivity extends Activity {
 
         // 3. 把主线程 Handler 交给游戏视图，再将其设为整个页面的内容
         game.setGameHandler(mHandler);
+        // 在游戏线程启动前应用音效设置，静音入场时不会短暂播放背景音乐。
+        game.setMusicEnabled(getIntent().getBooleanExtra(MainActivity.EXTRA_MUSIC, true));
         setContentView(game);
     }
 

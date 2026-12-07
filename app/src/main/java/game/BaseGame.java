@@ -106,12 +106,22 @@ public abstract class BaseGame extends SurfaceView
         // 允许当前视图获取焦点，正常接收屏幕触摸事件。
         setFocusable(true);
         music = new MyMediaPlayer(context);
-        music.playFromRaw(true);
         pool = new MySoundPool();
         pool.load(context,R.raw.bullet_hit,R.raw.bomb_explosion,R.raw.get_supply,R.raw.game_over);
 
     }
 
+
+    /** 应用主菜单的音效开关，同时控制背景音乐和游戏短音效。 */
+    public void setMusicEnabled(boolean enabled) {
+        music.setEnabled(enabled);
+        if (enabled) {
+            pool.setVolume();
+            music.playFromRaw(true);
+        } else {
+            pool.silentVolume();
+        }
+    }
 
     /** 绑定 GameActivity 的主线程 Handler，用于游戏结束时通知主线程弹结算框。 */
     public void setGameHandler(Handler gameHandler) {

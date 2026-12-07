@@ -5,21 +5,26 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.Toast;
 
 import edu.hitsz.aircraftwar.android.R;
 
 /**
- * 难度选择主菜单页面（对应 Lab 3 实验内容 1、2：页面布局 + 点击监听 + Intent 页面跳转）。
- * 采用课件 2.1.2 的“Activity 实现 View.OnClickListener”方式统一响应 4 个难度按钮，
- * 通过显式 Intent 将选择的难度传递给 GameActivity 启动对应游戏场景。
+ * 难度选择主菜单页面（对应 Lab 3 实验内容 1、2、3：页面布局 + 点击监听 + 音乐开关 + Intent 页面跳转）。
+ * 采用课件 2.1.2 的“Activity 实现 View.OnClickListener”方式统一响应 4 个难度按钮与排行榜入口，
+ * 右上角喇叭按钮控制全局音效开关，并通过显式 Intent 传给 GameActivity。
  */
 public class MainActivity extends Activity implements View.OnClickListener {
 
     // Intent 传参用的键名常量，MainActivity 写入、GameActivity 读取，防止拼写不一致
     public static final String EXTRA_DIFFICULTY = "difficulty";
+    public static final String EXTRA_MUSIC = "music_enabled";
+
+    private boolean musicEnabled = true;
 
     /**
-     * Activity 创建时由系统调用：加载主菜单 XML 布局，并给 4 个难度按钮注册点击监听。
+     * Activity 创建时由系统调用：加载主菜单 XML 布局，并给难度按钮、排行榜按钮和喇叭开关注册监听。
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,12 +32,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
         // setContentView() 把 res/layout/activity_main.xml 渲染为当前屏幕界面
         setContentView(R.layout.activity_main);
 
-        // findViewById() 按 XML 中声明的 android:id 找到对应按钮控件
+        // findViewById() 按 XML 中声明的 android:id 找到对应控件
         Button btnPeaceful = findViewById(R.id.btn_peaceful);
         Button btnEasy = findViewById(R.id.btn_easy);
         Button btnNormal = findViewById(R.id.btn_normal);
         Button btnHard = findViewById(R.id.btn_hard);
         Button btnRank = findViewById(R.id.btn_rank);
+        ImageButton btnMusicToggle = findViewById(R.id.btn_music_toggle);
 
         // 注册点击监听器（由当前 Activity 的 onClick 方法统一分发）
         btnPeaceful.setOnClickListener(this);
@@ -40,6 +46,20 @@ public class MainActivity extends Activity implements View.OnClickListener {
         btnNormal.setOnClickListener(this);
         btnHard.setOnClickListener(this);
         btnRank.setOnClickListener(this);
+
+        // 喇叭按钮：点一下切换开启/静音，并切换对应喇叭图标和提示
+        updateMusicButton(btnMusicToggle);
+        btnMusicToggle.setOnClickListener(v -> {
+            musicEnabled = !musicEnabled;
+            updateMusicButton(btnMusicToggle);
+            Toast.makeText(this, musicEnabled ? "音效已开启" : "音效已静音",
+                    Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void updateMusicButton(ImageButton button) {
+        button.setImageResource(musicEnabled ? R.drawable.ic_volume_on : R.drawable.ic_volume_off);
+        button.setContentDescription(musicEnabled ? "静音" : "开启音效");
     }
 
     /**
@@ -66,9 +86,10 @@ public class MainActivity extends Activity implements View.OnClickListener {
             difficulty = "EASY";
         }
 
-        // 显式 Intent：指明目标页面 GameActivity，并用 putExtra() 传递难度参数
+        // 显式 Intent：指明目标页面 GameActivity，并用 putExtra() 传递难度与音量开关参数
         Intent intent = new Intent(this, GameActivity.class);
         intent.putExtra(EXTRA_DIFFICULTY, difficulty);
+        intent.putExtra(EXTRA_MUSIC, musicEnabled);
         startActivity(intent);
     }
 }
