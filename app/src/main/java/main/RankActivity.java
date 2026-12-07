@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import dao.FileRecordDaoImpl;
 import dao.RankingListManager;
 import dao.Record;
 import dao.RecordDao;

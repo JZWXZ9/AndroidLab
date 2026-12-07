@@ -38,6 +38,14 @@ public class Record implements Comparable<Record> {
         this.rank = 0;
     }
 
+    public Record(String playerName, int score, String recordTime, long id) {
+        this.playerName = playerName;
+        this.score = score;
+        this.recordTime = recordTime;
+        this.rank = 0;
+        this.id = id;
+    }
+
     public long getId() {
         return id;
     }

@@ -19,7 +19,7 @@ public interface RecordDao {
     void addRecord(Record record);
 
     /** 按下标删除记录（预留给任务 3 / 4 使用）。 */
-    void deleteRecord(int index);
+    void deleteRecord(long id);
 
     /** 获取前 limit 条高分记录。 */
     List<Record> getLeaderboard(int limit);

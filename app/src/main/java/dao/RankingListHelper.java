@@ -11,11 +11,8 @@ public class RankingListHelper extends SQLiteOpenHelper {
 
     static final String[] DIFFICULTIES = {"PEACEFUL", "EASY", "NORMAL", "HARD"};
 
-    private String difficulty;
-
-    public RankingListHelper(Context context, String difficulty) {
+    public RankingListHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
-        this.difficulty = difficulty;
     }
 
     // 只在库第一次创建时调用一次

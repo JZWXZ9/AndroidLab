@@ -16,7 +16,7 @@ public class RankingListManager implements RecordDao{
     private String difficulty;
 
     public RankingListManager(Context context, String difficulty){
-        this.helper = new RankingListHelper(context, difficulty);
+        this.helper = new RankingListHelper(context);
         this.db = helper.getWritableDatabase();
         this.difficulty = difficulty;
 
@@ -40,7 +40,8 @@ public class RankingListManager implements RecordDao{
                 String name = c.getString(c.getColumnIndexOrThrow("name"));
                 int score = c.getInt(c.getColumnIndexOrThrow("score"));
                 String time = c.getString(c.getColumnIndexOrThrow("time"));
-                Record newRecord = new Record(name,score,time);
+                long id = c.getLong(c.getColumnIndexOrThrow("_id"));
+                Record newRecord = new Record(name,score,time,id);
                 rankingList.add(newRecord);
             }
         }finally {
@@ -64,8 +65,8 @@ public class RankingListManager implements RecordDao{
     }
 
     @Override
-    public void deleteRecord(int index) {
-        db.delete(this.difficulty, "_id = ?", new String[]{String.valueOf(index)});
+    public void deleteRecord(long id) {
+        db.delete(this.difficulty, "_id = ?", new String[]{String.valueOf(id)});
     }
 
     @Override
