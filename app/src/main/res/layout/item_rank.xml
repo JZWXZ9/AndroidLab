@@ -56,11 +56,25 @@
     <!-- 得分 -->
     <TextView
         android:id="@+id/tv_score"
-        android:layout_width="80dp"
+        android:layout_width="72dp"
         android:layout_height="wrap_content"
         android:gravity="end"
         android:text="1000"
         android:textColor="#38BDF8"
         android:textSize="18sp"
         android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btn_delete"
+        android:layout_width="56dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/btn_delete_bg"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:padding="0dp"
+        android:stateListAnimator="@null"
+        android:text="删除"
+        android:textColor="#FECACA"
+        android:textSize="13sp" />
 </LinearLayout>

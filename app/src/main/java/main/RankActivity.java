@@ -16,9 +16,7 @@ import edu.hitsz.aircraftwar.android.R;
 import ui.RankAdapter;
 
 /**
- * 排行榜页面 Activity（对应 Lab 4 实验内容 1、2：开发排行榜页面 + 展示排行榜数据）。
- * 面向 RecordDao 接口编程：当前使用文件存储实现 FileRecordDaoImpl，
- * 队友后续做任务 4（SQLite）时只需替换创建 DAO 的那两行即可无缝切换。
+ * 排行榜页面 Activity，通过 RecordDao 读写对应难度的 SQLite 榜单。
  */
 public class RankActivity extends Activity {
 
@@ -62,7 +60,7 @@ public class RankActivity extends Activity {
 
         // 3. 初始化 DAO 与自定义适配器，并加载对应难度的排行榜数据
         recordDao = new RankingListManager(this, currentDifficulty);
-        adapter = new RankAdapter(this, recordDao.getAllRecords());
+        adapter = new RankAdapter(this, recordDao.getAllRecords(), this::showDeleteRecordDialog);
         lvRank.setAdapter(adapter);
         updateTabStyles();
 
@@ -92,7 +90,6 @@ public class RankActivity extends Activity {
             recordDao.close();
         }
         currentDifficulty = difficulty;
-        // 任务 4 切换为 SQLite 时，只需把这里和 onCreate() 中的 FileRecordDaoImpl 替换为 SQLite 实现
         recordDao = new RankingListManager(this, currentDifficulty);
         adapter.updateData(recordDao.getAllRecords());
         updateTabStyles();
@@ -117,6 +114,20 @@ public class RankActivity extends Activity {
             tab.setBackgroundResource(R.drawable.btn_outline_cyan);
             tab.setTextColor(0xFFCBD5E1);
         }
+    }
+
+    /** 确认后按数据库记录 ID 删除，并重新加载当前难度的榜单。 */
+    private void showDeleteRecordDialog(Record record) {
+        new AlertDialog.Builder(this)
+                .setTitle("删除记录")
+                .setMessage("确定删除玩家「" + record.getPlayerName()
+                        + "」的记录吗？\n得分：" + record.getScore())
+                .setPositiveButton("删除", (dialog, which) -> {
+                    recordDao.deleteRecord(record.getId());
+                    adapter.updateData(recordDao.getAllRecords());
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     /**

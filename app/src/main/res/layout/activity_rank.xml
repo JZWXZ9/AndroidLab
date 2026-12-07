@@ -169,10 +169,20 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="80dp"
+                    android:layout_width="72dp"
                     android:layout_height="wrap_content"
                     android:gravity="end"
                     android:text="得分"
+                    android:textColor="#7DD3FC"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="56dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:text="操作"
                     android:textColor="#7DD3FC"
                     android:textSize="13sp"
                     android:textStyle="bold" />

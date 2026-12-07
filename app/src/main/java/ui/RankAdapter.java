@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -28,11 +29,17 @@ public class RankAdapter extends BaseAdapter {
 
     private final LayoutInflater inflater;
     private final List<Record> records;
+    private final OnDeleteClickListener deleteClickListener;
 
-    public RankAdapter(Context context, List<Record> records) {
+    public interface OnDeleteClickListener {
+        void onDeleteClick(Record record);
+    }
+
+    public RankAdapter(Context context, List<Record> records, OnDeleteClickListener deleteClickListener) {
         // LayoutInflater 用于在运行时把 XML 布局文件解析成 View 对象
         this.inflater = LayoutInflater.from(context);
         this.records = new ArrayList<>(records);
+        this.deleteClickListener = deleteClickListener;
     }
 
     /**
@@ -65,7 +72,7 @@ public class RankAdapter extends BaseAdapter {
      * 为第 position 行生成或复用视图（ListView 核心回调）。
      * 1. convertView == null 时加载 item_rank.xml 并用 ViewHolder 缓存控件，再 setTag 挂在视图上；
      * 2. convertView != null 时直接 getTag 取出 ViewHolder，避免滚动时反复 findViewById；
-     * 3. 按当前 position 绑定文本和样式（非第一名必须显式恢复默认样式防止串色）。
+     * 3. 按当前 position 绑定文本、删除事件和样式（非第一名必须显式恢复默认样式防止串色）。
      */
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
@@ -77,6 +84,7 @@ public class RankAdapter extends BaseAdapter {
             holder.tvName = convertView.findViewById(R.id.tv_name);
             holder.tvTime = convertView.findViewById(R.id.tv_time);
             holder.tvScore = convertView.findViewById(R.id.tv_score);
+            holder.btnDelete = convertView.findViewById(R.id.btn_delete);
             convertView.setTag(holder);
         } else {
             holder = (ViewHolder) convertView.getTag();
@@ -88,6 +96,9 @@ public class RankAdapter extends BaseAdapter {
         holder.tvName.setText(record.getPlayerName());
         holder.tvTime.setText(record.getRecordTime());
         holder.tvScore.setText(String.valueOf(record.getScore()));
+        // 复用列表行时重新绑定当前记录，确保删除的是这一行的数据。
+        holder.btnDelete.setFocusable(false);
+        holder.btnDelete.setOnClickListener(v -> deleteClickListener.onDeleteClick(record));
 
         // 按名次设置徽章与高亮：所有分支都要明确赋值，避免 convertView 复用导致样式串行
         if (position == 0) {
@@ -123,5 +134,6 @@ public class RankAdapter extends BaseAdapter {
         TextView tvName;
         TextView tvTime;
         TextView tvScore;
+        Button btnDelete;
     }
 }
