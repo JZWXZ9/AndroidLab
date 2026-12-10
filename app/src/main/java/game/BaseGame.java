@@ -13,8 +13,7 @@ import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
-
-import net.ScoreSyncClient;
+import net.BattleClient;
 
 import aircraft.AbstractEnemyAircraft;
 import aircraft.AbstractTrackingEnemyAircraft;
@@ -129,6 +128,15 @@ public abstract class BaseGame extends SurfaceView
     /** 绑定 GameActivity 的主线程 Handler，用于游戏结束时通知主线程弹结算框。 */
     public void setGameHandler(Handler gameHandler) {
         this.gameHandler = gameHandler;
+    }
+
+    public void stopGame() {
+        if (gameOver) {
+            return;                     // 本机阵亡时 tick() 已经收尾过
+        }
+        gameOver = true;
+        music.release();
+        pool.release();
     }
 
     /**
@@ -322,7 +330,8 @@ public abstract class BaseGame extends SurfaceView
 
     private void addScore(int delta) {
         score += delta;
-        ScoreSyncClient.get().publishScore(score);
+        // 每次得分变化都同步给对手，服务端会封装成 OPPONENT_SCORE 转发。
+        BattleClient.get().reportScore(score);
     }
 
     public int getScore() {
@@ -452,11 +461,16 @@ public abstract class BaseGame extends SurfaceView
             drawObject(canvas, heroAircraft);
         }
 
-        int rival = ScoreSyncClient.get().getRemoteScore();
+        BattleClient client = BattleClient.get();
+        int rival = client.getRemoteScore();
         if (rival >= 0) {
             paint.setColor(0xFF7DD3FC);
             paint.setTextSize(20);
-            canvas.drawText("RIVAL: " + rival, 10, 84, paint);
+            String rivalName = client.getOpponentName().isEmpty()
+                    ? "RIVAL" : client.getOpponentName();
+            String tag = rivalName + ": " + rival
+                    + (client.isOpponentDead() ? " (已阵亡)" : "");
+            canvas.drawText(tag, 10, 84, paint);
         }
 
         // 绘制左上角分数与生命值（drawText 的 y 是文字底部基线位置）。
