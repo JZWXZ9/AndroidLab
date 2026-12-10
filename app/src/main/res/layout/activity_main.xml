@@ -115,15 +115,6 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="单人模式"
-                            android:textColor="#F8FAFC"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="四种难度 · 独立背景与敌机节奏"
                             android:textColor="#94A3B8"
