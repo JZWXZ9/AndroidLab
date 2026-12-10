@@ -89,7 +89,7 @@ public class GameActivity extends Activity {
             }
         });
 
-        ScoreSyncClient.get().connect(SERVER_HOST, SERVER_PORT);
+        ScoreSyncClient.get().connect();
         ScoreSyncClient.get().publishScore(0);
     }
 

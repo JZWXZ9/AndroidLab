@@ -14,12 +14,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
+//这是客户端类，用来发布己方分数，接收对方分数。采用单例模式，方便同步己方分数，也使对方分数唯一
 public final class ScoreSyncClient {
 
     private static final String TAG = "ScoreSyncClient";
     private static final ScoreSyncClient INSTANCE = new ScoreSyncClient();
 
-    private String ipAddress = "8.8.8.8";
+    private String ipAddress = "120.24.49.132";
 
     private int port = 8888;
 
@@ -51,19 +52,19 @@ public final class ScoreSyncClient {
     }
 
     /** 连接服务器。耗时操作都在后台线程，主线程调用安全；重复调用幂等。 */
-    public void connect(String host, int port) {
+    public void connect() {
         if (!running.compareAndSet(false, true)) {
             return;
         }
         remoteScore = -1;
-        new Thread(() -> runSession(host, port), "score-sync").start();
+        new Thread(() -> runSession(), "score-sync").start();
     }
 
     //连接线程，连接成功后开启写线程，本身变为读线程
-    private void runSession(String host, int port) {
+    private void runSession() {
         try {
             Socket s = new Socket();
-            s.connect(new InetSocketAddress(host, port), 3000);
+            s.connect(new InetSocketAddress(ipAddress,port), 3000);
             socket = s;
 
             BufferedReader in = new BufferedReader(
@@ -109,7 +110,7 @@ public final class ScoreSyncClient {
     }
 
 
-    //读对方的分数
+    //读线程
     private void handleLine(String line) {
         if (line.startsWith("SCORE ")) {
             try {
@@ -128,7 +129,7 @@ public final class ScoreSyncClient {
     public void publishScore(int score) {
         pending.set(score);
         synchronized (writeLock) {
-            writeLock.notifyAll();
+            writeLock.notifyAll(); //唤醒写线程
         }
     }
 
