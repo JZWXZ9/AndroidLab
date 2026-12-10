@@ -10,6 +10,8 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
+import net.BattleClient;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -73,6 +75,8 @@ public class MainActivity extends Activity implements View.OnClickListener {
             Toast.makeText(this, musicEnabled ? "音效已开启" : "音效已静音",
                     Toast.LENGTH_SHORT).show();
         });
+
+        BattleClient.get().setServer(BattleClient.HOST_PUBLIC, BattleClient.PORT);
     }
 
     private void updateMusicButton(ImageButton button) {

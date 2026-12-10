@@ -74,7 +74,7 @@ public final class BattleClient {
     }
 
     /** 服务器地址，可换成 HOST_PUBLIC 走公网联调。 */
-    private volatile String host = HOST_EMULATOR;
+    private volatile String host = HOST_PUBLIC;
     private volatile int port = PORT;
 
     private volatile String playerName = "";
