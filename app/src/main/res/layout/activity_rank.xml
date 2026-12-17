@@ -64,42 +64,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="当前难度：EASY · 按得分从高到低排名"
+                android:text="云端排行榜 · 当前难度：EASY · 按得分从高到低排名"
                 android:textColor="#94A3B8"
                 android:textSize="12sp" />
-        </LinearLayout>
-
-        <!-- 云端榜 / 本地榜 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btn_mode_cloud"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tab_selected"
-                android:stateListAnimator="@null"
-                android:text="云端榜"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_mode_local"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
-                android:background="@drawable/btn_outline_cyan"
-                android:stateListAnimator="@null"
-                android:text="本地榜"
-                android:textColor="#CBD5E1"
-                android:textSize="13sp"
-                android:textStyle="bold" />
         </LinearLayout>
 
         <!-- 四个难度快速切换标签 -->
